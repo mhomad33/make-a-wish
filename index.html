@@ -1,9 +1,41 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04050c"><link rel="icon" href="data:,"><title>اتمنّى أمنية</title><style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#03040a;color:#efe8d6}body{font-family:'Noto Naskh Arabic','Geeza Pro',Tahoma,Arial,serif;overflow:hidden}.scene{touch-action:none;position:relative;width:min(100vw,70dvh);height:100dvh;margin:auto;isolation:isolate}.scene canvas{width:100%;height:100%;display:block}.copy,.result,.controls{position:absolute;text-align:center;inset-inline:7%;pointer-events:none}.copy{top:13%;font-style:normal;font-size:clamp(15px,4.5vw,22px);line-height:1.45;text-shadow:0 2px 16px #000}.copy.title{top:34%}.gold{font-style:normal;font-weight:bold;letter-spacing:0;color:#f9dc8f;text-shadow:0 2px 17px #b7834779;background:linear-gradient(#fff1ba,#d5a14f);color:transparent;background-clip:text;-webkit-background-clip:text}.copy strong{display:block;font-size:clamp(27px,8vw,47px);margin-bottom:3px}.copy small{font-size:.77em}.copy.count{top:20%;font-size:clamp(54px,16vw,89px)}.copy.done{top:12%}.result{top:74.5%;line-height:1}.result strong{font-size:clamp(30px,min(12vw,7.15dvh),63px);display:block;line-height:1.03;padding-block:4px}.result p{font-size:clamp(12px,3.6vw,19px);margin:4px 0 0;font-style:normal}.controls{bottom:max(4%,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:7px}.controls.start{bottom:36%}.controls.hold{bottom:12%}.controls.end{bottom:max(1%,env(safe-area-inset-bottom))}.controls button,.sound{pointer-events:auto;cursor:pointer;border:1px solid #e9ca7d40;background:#050713a8;color:#f6ead0;font:16px 'Noto Naskh Arabic','Geeza Pro',Tahoma,Arial,serif;min-height:45px;padding:8px 17px;border-radius:30px;touch-action:none;user-select:none}.controls button:focus-visible,.sound:focus-visible{outline:2px solid #f9dc8f;outline-offset:3px}.controls button[hidden],progress[hidden]{display:none}.sound{position:fixed;z-index:2;top:max(8px,env(safe-area-inset-top));right:9px;padding:6px 11px;font:12px system-ui;min-height:39px}.controls.end button{min-height:34px;border-color:transparent;background:#050713d9}progress{width:min(135px,60%);height:4px;appearance:none;border:0;border-radius:3px;background:#f4e1a536}progress::-webkit-progress-bar{background:#f4e1a536}progress::-webkit-progress-value{background:#ffdc79;box-shadow:0 0 10px #ffd27e}progress::-moz-progress-bar{background:#ffdc79}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.scene[data-device=desktop]{max-width:650px}@media(pointer:coarse){.scene:not([data-device=desktop]){width:100vw}}@media(max-height:500px){.copy:not(.count){font-size:13px}.controls.hold{bottom:7%}.result strong{font-size:min(9vh,30px)}.result p{font-size:11px;margin:3px}.controls.end{bottom:1%}.controls.end button{min-height:32px}}
-</style></head><body><button type="button" class="sound" id="sound" lang="en" dir="ltr" aria-pressed="true">Sound on</button><main class="scene" id="scene" aria-label="اتمنّى أمنية، مفاجأة عيد ميلاد تفاعلية"><canvas id="art" aria-hidden="true"></canvas><div id="copy" class="copy" aria-hidden="true"></div><div id="result" class="result" hidden><strong class="gold">عيد ميلاد<br>سعيد!</strong><p>يا رب كل أمنية حلوة تتمّناها تتحقّق.</p></div><div class="controls" id="controls"><progress id="charge" value="0" max="1" aria-label="قوة النفخة" hidden></progress><button type="button" id="act"></button></div><div class="sr" id="announce" aria-live="polite"></div></main><script>
+
+/* A desktop layout, separate from the existing touch layout. */
+@media (min-width: 950px) and (min-height: 550px) and (not (pointer: coarse)) {
+ .scene:not([data-device=mobile]){width:min(78dvh,56vw,850px);max-width:none}
+ .scene:not([data-device=mobile]) .copy{font-size:clamp(26px,3.95dvh,43px);line-height:1.31;inset-inline:3.5%}
+ .scene:not([data-device=mobile]) .copy.title{top:29.5%}
+ .scene:not([data-device=mobile]) .copy strong{font-size:clamp(53px,8.25dvh,88px);line-height:1.12;margin-bottom:.12em}
+ .scene:not([data-device=mobile]) .copy small{font-size:.85em;line-height:1.25}
+ .scene:not([data-device=mobile]) .copy.count{top:16.5%;font-size:clamp(78px,12.8dvh,132px)}
+ .scene:not([data-device=mobile]) .controls button{font-size:clamp(21px,3.2dvh,34px);min-height:54px;line-height:1.32;padding:.36em 1.15em .29em;border-color:#efd17d72}
+ .scene:not([data-device=mobile]) .controls.start{bottom:35.5%}
+ .scene:not([data-device=mobile]) .controls.hold{bottom:11.5%;gap:10px}
+ .scene:not([data-device=mobile]) progress{width:min(235px,48%);height:6px}
+ .scene:not([data-device=mobile]) .result{top:75.3%;inset-inline:2%}
+ .scene:not([data-device=mobile]) .result strong{font-size:clamp(46px,8.8dvh,96px);line-height:1.07}
+ .scene:not([data-device=mobile]) .result strong br{display:none}
+ .scene:not([data-device=mobile]) .result p{font-size:clamp(22px,3.45dvh,36px);line-height:1.22;margin:4px 0 0}
+ .scene:not([data-device=mobile]) .controls.end{bottom:1.5%}
+ .scene:not([data-device=mobile]) .controls.end button{font-size:clamp(19px,2.8dvh,29px);min-height:42px;border-color:#efd17d4d}
+ body:not(:has(.scene[data-device=mobile])) .sound{right:20px;top:16px;font-size:15px;padding:8px 14px;min-height:44px}
+}
+
+/* The final greeting, wish and replay share one layout, so they cannot overlap. */
+.scene .result{top:auto;bottom:max(2.2%,calc(env(safe-area-inset-bottom) + 8px));display:grid;justify-items:center;gap:clamp(11px,1.45dvh,17px)}
+.scene .result[hidden]{display:none}
+.scene .result strong{padding:0}
+.scene .result p{margin:0;line-height:1.45;max-width:100%;text-wrap:balance;padding-inline:6px}
+.replay{pointer-events:auto;cursor:pointer;font:16px/1.35 'Noto Naskh Arabic','Geeza Pro',Tahoma,Arial,serif;color:#f6ead0;background:#050713d9;border:1px solid #efd17d62;border-radius:30px;min-height:42px;padding:6px 20px;touch-action:manipulation}
+.replay:focus-visible{outline:2px solid #f9dc8f;outline-offset:3px}
+@media (max-height: 500px){.scene .result{gap:3px;bottom:max(1%,calc(env(safe-area-inset-bottom) + 3px))}.scene .result strong br{display:none}.scene .result p{font-size:clamp(11px,3.2dvh,14px)}.replay{font-size:13px;min-height:30px;padding:2px 10px}}
+@media (min-width:950px) and (min-height:550px) and (not (pointer: coarse)){.scene:not([data-device=mobile]) .result{top:auto}.scene:not([data-device=mobile]) .replay{font-size:clamp(20px,3.05dvh,33px);min-height:44px;padding:.27em 1.07em}}
+</style></head><body><button type="button" class="sound" id="sound" lang="en" dir="ltr" aria-pressed="true">Sound on</button><main class="scene" id="scene" aria-label="اتمنّى أمنية، مفاجأة عيد ميلاد تفاعلية"><canvas id="art" aria-hidden="true"></canvas><div id="copy" class="copy" aria-hidden="true"></div><div id="result" class="result" hidden><strong class="gold">عيد ميلاد<br> سعيد!</strong><p>يا رب كل أمنية حلوة تتمّناها تتحقّق.</p><button id="replay" class="replay" type="button">شوفها من الأول</button></div><div class="controls" id="controls"><progress id="charge" value="0" max="1" aria-label="قوة النفخة" hidden></progress><button type="button" id="act"></button></div><div class="sr" id="announce" aria-live="polite"></div></main><script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('art'), c=canvas.getContext('2d'), scene=$('scene'), act=$('act'), copy=$('copy'), result=$('result'), controls=$('controls'), charge=$('charge'), sound=$('sound');
+const replayButton=$('replay');
 const view=new URLSearchParams(location.search).get('view'), mobile=()=>view==='mobile'||(!view&&matchMedia('(pointer:coarse)').matches), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(view==='mobile'||view==='desktop')scene.dataset.device=view;
 const W=470,H=700,cx=235, clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)), mix=(a,b,t)=>a+(b-a)*t, smooth=t=>{t=clamp(t);return t*t*(3-2*t);};
@@ -28,13 +60,34 @@ function layer(x,y,rx,ry,h,lower){
  for(let j=0;j<110;j++) {const a=rng()*6.28, r=Math.sqrt(rng())*.79; ell(k,x+rx*r*Math.cos(a),y+ry*r*Math.sin(a),.6+rng(),.45+rng()*.5,j%2?'#aa956a9c':'#ffffe6b0');}
 }
 ell(k,cx,488,161,25,'#554013');ell(k,cx,484,161,24,linear(k,73,396,[[0,'#957231'],[.18,'#eed393'],[.46,'#a98542'],[.68,'#e0b97b'],[1,'#a77f38']]));ell(k,cx,481,145,21,'#ead49c');ell(k,cx,480,137,18,'#bfa06a');layer(cx,406,114,21,66,true);layer(cx,347,74,16,56,false);
-let audio, master, muted=false;
+let audio, master, musicBus, muted=false, musicNodes=[], nextTune=0;
 function audioReady(){
  if(muted)return;
- if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.connect(audio.destination);}catch{return;}}
+ if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.connect(audio.destination);musicBus=audio.createGain();musicBus.gain.value=.24;musicBus.connect(master);}catch{return;}}
  audio.resume().catch(()=>{});
 }
 // Short, separate transients only: no looping sound, noise bed, rain or wind hiss.
+const birthdayTune=[[62,.5],[62,.5],[64,1],[62,1],[67,1],[66,2],[62,.5],[62,.5],[64,1],[62,1],[69,1],[67,2],[62,.5],[62,.5],[74,1],[71,1],[67,1],[66,1],[64,2],[72,.5],[72,.5],[71,1],[67,1],[69,1],[67,2.5]];
+function stopBirthday(){
+ const old=musicNodes;musicNodes=[];nextTune=0;
+ if(audio)for(const node of old)try{node.stop(audio.currentTime); }catch{}
+}
+function birthdayMusic(allowed){
+ if(!allowed||muted||!audio||!musicBus||audio.state!=='running'||audio.currentTime<nextTune)return;
+ const nowAudio=audio.currentTime,beat=.46;let t=nowAudio+.075;
+ for(const [m,beats] of birthdayTune){
+   const f=440*2**((m-69)/12), d=beats*beat, a=audio.createOscillator(), b=audio.createOscillator(), tone=audio.createGain(), overtone=audio.createGain();
+   a.frequency.value=f;b.frequency.value=f*2.004;overtone.gain.value=.12;
+   tone.gain.setValueAtTime(.0001,t);tone.gain.exponentialRampToValueAtTime(.075,t+.035);tone.gain.exponentialRampToValueAtTime(.001,t+d*.88+.08);
+   a.connect(tone);b.connect(overtone).connect(tone);tone.connect(musicBus);
+   for(const o of [a,b]){musicNodes.push(o);o.onended=()=>{musicNodes=musicNodes.filter(n=>n!==o);o.disconnect();};o.start(t);o.stop(t+d+.11);}
+   t+=d;
+ }
+ nextTune=t+2.2;
+}
+function duckMusic(secs){
+ if(!musicBus)return;const n=audio.currentTime,g=musicBus.gain;g.cancelScheduledValues(n);g.setTargetAtTime(.042,n,.025);g.setTargetAtTime(.24,n+secs,.17);
+}
 // A crack is a small cluster of short pressure/noise bursts, not an oscillating tone.
 function fireCrackle(strength=1,at=audio?.currentTime){
  if(!audio||muted||!master)return;
@@ -59,7 +112,7 @@ function fireCrackle(strength=1,at=audio?.currentTime){
 }
 function rocketSound(duration){
  if(!audio||muted||!master)return;
- const n=audio.currentTime, when=n+duration, pitch=760+Math.random()*410;
+ duckMusic(duration+.55);const n=audio.currentTime, when=n+duration, pitch=760+Math.random()*410;
  const whistle=audio.createOscillator(), envelope=audio.createGain();
  whistle.frequency.setValueAtTime(pitch,n);whistle.frequency.exponentialRampToValueAtTime(pitch*2.45,when-.025);
  envelope.gain.setValueAtTime(.0001,n);envelope.gain.exponentialRampToValueAtTime(.057,n+.06);
@@ -102,7 +155,7 @@ function waxRise(i){
 }
 function breathPuff(){
  if(!audio||muted||!master)return;
- const sr=audio.sampleRate,len=.31,b=audio.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);let slow=0,fast=0,detail=0;
+ duckMusic(.37);const sr=audio.sampleRate,len=.31,b=audio.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);let slow=0,fast=0,detail=0;
  for(let j=0;j<d.length;j++){
    const t=j/sr,u=t/len,r=Math.random()*2-1;
    slow+=.013*(r-slow);fast+=.065*(r-fast);detail+=.14*(r-detail);
@@ -113,16 +166,16 @@ function breathPuff(){
 }
 let mode='title', start=0, held=null, power=0, gone=0, shown=0, currentKey='', nextRocket=0, litSeen=-1, riseSeen=-1, flashes=[], rockets=[], partyTarget=null, pointer=null, partyHeld=false, outSeen=0;
 const now=()=>performance.now()/1000;
-function setMode(s){mode=s;start=now();currentKey='';}
+function setMode(s){mode=s;start=now();currentKey='';if(s==='title')stopBirthday();}
 const next={title:'story',story:'cake',cake:'candles',candles:'prompt',prompt:'count',wish:'party'};
 function advance(){const step=next[mode];if(!step||(mode==='candles'&&!reduce&&now()-start<2.72))return;audioReady();if(mode==='title'){litSeen=-1;held=null;power=0;gone=0;flashes=[];outSeen=0;}if(step==='candles')riseSeen=-1;if(step==='party'){flashes=[];rockets=[];}setMode(step);}
 function replay(){if(mode!=='party')return;partyHeld=false;setMode('title');}
 function hold(){if(mode!=='wait'||held!==null)return;audioReady();held=now();}
 function release(cancel=false){if(held===null)return;power=clamp((now()-held)/1.4);held=null;if(cancel||power<.65){power=0;return;}gone=power;outSeen=0;breathPuff();setMode('out');}
-function toggle(){muted=!muted;sound.textContent=muted?'Sound off':'Sound on';sound.setAttribute('aria-pressed',String(!muted));if(!muted)audioReady();if(master)master.gain.setTargetAtTime(muted?0:1,audio.currentTime,.015);}
+function toggle(){muted=!muted;sound.textContent=muted?'Sound off':'Sound on';sound.setAttribute('aria-pressed',String(!muted));if(!muted)audioReady();else stopBirthday();if(master)master.gain.setTargetAtTime(muted?0:1,audio.currentTime,.015);}
 sound.addEventListener('click',toggle);
 scene.addEventListener('pointerdown',e=>{
- if((mode!=='wait'&&mode!=='party')||!e.isPrimary||e.button!==0||(mode==='party'&&e.target===act))return;
+ if((mode!=='wait'&&mode!=='party')||!e.isPrimary||e.button!==0||(mode==='party'&&e.target===replayButton))return;
  pointer=e.pointerId;scene.setPointerCapture(pointer);
  if(mode==='wait'){e.preventDefault();hold();}else{partyHeld=true;audioReady();const r=canvas.getBoundingClientRect();partyTarget=[clamp((e.clientX-r.left)/r.width)*W,clamp((e.clientY-r.top)/r.height)*H];launch(partyTarget[0],partyTarget[1]);}
 });
@@ -130,14 +183,14 @@ function endPointer(e,cancel){if(pointer!==e.pointerId)return;pointer=null;party
 scene.addEventListener('pointerup',e=>endPointer(e,false));scene.addEventListener('pointercancel',e=>endPointer(e,true));scene.addEventListener('lostpointercapture',e=>endPointer(e,true));
 scene.addEventListener('click',e=>{
  if(mode==='wait'){if(e.detail===0&&e.target===act){if(held===null)hold();else release();}return;}
- if(mode==='party'){if(e.target===act)replay();return;}advance();
+ if(mode==='party'){if(e.target===replayButton)replay();return;}advance();
 });
 window.addEventListener('keydown',e=>{
  if(e.target===sound||e.repeat)return;
  if(e.code==='Space'&&mode==='wait'){e.preventDefault();hold();}
  if(e.code==='Enter'&&next[mode]&&e.target!==act){e.preventDefault();advance();}
  if(e.code==='KeyR'&&mode==='party'){e.preventDefault();replay();}
- if(e.code==='Space'&&mode==='party'&&e.target!==act){e.preventDefault();partyHeld=true;audioReady();partyTarget=null;launch();}
+ if(e.code==='Space'&&mode==='party'&&e.target!==replayButton){e.preventDefault();partyHeld=true;audioReady();partyTarget=null;launch();}
 });
 window.addEventListener('keyup',e=>{if(e.code==='Space'){if(held!==null){e.preventDefault();release();}partyHeld=false;}});
 window.addEventListener('blur',()=>{partyHeld=false;release(true);});
@@ -215,8 +268,9 @@ function body(ts){shown=ts/1000;let t=now()-start,lit=-1,bright=.67,glow=0,lift=
    if(outSeen<4&&t>.10+outSeen*.072){outSeen++;candleCue(.10,'out');}if(t>1.18)setMode('wish');
  }
  if(mode==='wish'){lit=6;smoke=5;bright=mix(.35,1.08,smooth(t*2));glow=.7*smooth(t*2);party=true;ui('made','<strong class="gold">الأمنية اتمنّت!</strong><small>دلوقتي تبدأ الحاجات الحلوة.</small>','done','يلا نحتفل','step');}
- if(mode==='party'){lit=6;smoke=5;bright=1.12;party=true;ui('party',mobile()?'دوس على الشاشة عشان تطلّع ألعاب نارية':'اضغط جوّه المشهد عشان تطلّع ألعاب نارية','','العب تاني','end');}
+ if(mode==='party'){lit=6;smoke=5;bright=1.12;party=true;ui('party',mobile()?'دوس على الشاشة عشان تطلّع ألعاب نارية':'اضغط جوّه المشهد عشان تطلّع ألعاب نارية','','','end');}
  if(mode==='party'&&partyHeld&&now()>=nextRocket){if(partyTarget){launch(clamp(partyTarget[0]+(rng()-.5)*80,15,W-15),clamp(partyTarget[1]+(rng()-.5)*65,20,H-30));}else launch();}
+ birthdayMusic(mode==='party');
  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);c.fillStyle='#03050b';c.fillRect(0,0,W,H);
  if(party){halo(c,cx,360,223,395,[[0,'#b6a0a68f'],[.32,'#99889d60'],[.57,'#4d476944'],[1,'#00000000']]);halo(c,cx,189,79,300,[[0,'#fff3d62b'],[.39,'#fff0cd22'],[1,'#fff1cd00']]);halo(c,cx,332,126,190,[[0,'#fff0c94e'],[.49,'#ffeab71e'],[1,'#ffeecc00']]);}
  else {const strength=(['title','story','cake','candles'].includes(mode))?1:.38;halo(c,cx,374,271,365,[[0,`rgba(24,30,119,${strength*.92})`],[.47,`rgba(15,20,61,${strength*.68})`],[1,'#00000000']]);}
